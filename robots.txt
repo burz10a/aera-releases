@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burz10a.github.io/aera-releases/sitemap.xml
+Sitemap: https://tryaera.app/sitemap.xml
