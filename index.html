@@ -768,6 +768,12 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .dl-links a:hover { color: var(--ink-1); }
 .dl-links .ico { width: 15px; height: 15px; transition: transform 0.4s var(--ease-out); }
 .dl-links a:hover .ico.arrow { transform: translate(2px, -2px); }
+.dl-sha { margin: 18px auto 0; max-width: 100%; display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 14px; border-radius: 12px; background: rgb(255 255 255 / 0.03); box-shadow: inset 0 0 0 1px var(--line); font-size: 12.5px; color: var(--ink-3); }
+.dl-sha[hidden] { display: none; }
+.dl-sha code { font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); word-break: break-all; text-align: left; }
+.dl-copy { flex: none; height: 28px; padding: 0 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: var(--ink-1); background: rgb(255 255 255 / 0.07); transition: background-color 0.25s; }
+.dl-copy:hover { background: rgb(255 255 255 / 0.12); }
+.foot-links { flex-wrap: wrap; row-gap: 10px; }
 .dl-note { margin: 36px auto 0; max-width: 520px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.6; color: var(--ink-3); text-wrap: balance; }
 .dl-note b { color: var(--ink-2); font-weight: 600; }
 
@@ -1275,8 +1281,10 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
         <span>Version <b data-version>1.0.5</b></span>
         <span data-size>120 MB</span>
       </div>
+      <div><div class="dl-sha" data-sha-row hidden><span>SHA-256</span><code data-sha></code><button type="button" class="dl-copy" data-copy-sha>Copy</button></div></div>
       <div class="dl-links">
         <a href="#" data-link="notes">Release notes<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="faq.html#verify">How to verify<svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="#" data-link="github"><svg class="ico" aria-hidden="true"><use href="#i-gh"/></svg>GitHub</a>
       </div>
       <p class="dl-note"><b>First launch:</b> AERA isn't code-signed yet, so Windows SmartScreen may ask before it runs. Choose <b>More info</b>, then <b>Run anyway</b>. After that, AERA keeps itself up to date.</p>
@@ -1293,9 +1301,13 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
       <p>Designed for a better web.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
-      <a href="#" data-link="github">GitHub</a>
       <a href="#" data-download>Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
       <a href="#" data-link="contact">Contact</a>
+      <a href="#" data-link="github">GitHub</a>
     </nav>
     <p class="foot-legal">© <span data-year>2026</span> AERA. Windows is a trademark of the Microsoft group of companies.</p>
   </div>
@@ -1319,7 +1331,7 @@ const DOWNLOAD_URL = 'https://github.com/burz10a/aera-releases/releases/latest/d
 const GITHUB_URL = 'https://github.com/burz10a/aera-releases';
 
 // Release notes page. '' falls back to GITHUB_URL + '/releases/latest'.
-const RELEASE_NOTES_URL = '';
+const RELEASE_NOTES_URL = 'changelog.html';
 
 // Contact link: a mailto:, a form or a page. '' falls back to GitHub issues.
 const CONTACT_URL = '';
@@ -1327,6 +1339,9 @@ const CONTACT_URL = '';
 // Shown until auto-detect answers (or if it is turned off / fails).
 const VERSION = '1.0.5';
 const FILE_SIZE = '120 MB';
+// SHA-256 of that installer (PowerShell: Get-FileHash .\AERA-Setup-x.y.z.exe).
+// Auto-detect replaces it with the checksum GitHub publishes for the newest release.
+const INSTALLER_SHA256 = '78e0e728a7667d7ccae9273206ec437dda763999e0f2043fbd3bb87754ae2bac';
 
 // true: ask GitHub for the newest release when the page loads and use its
 // installer, version and size, so the site never points at an old build.
@@ -1344,7 +1359,7 @@ const AUTO_DETECT_LATEST = true;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- Links & download -------------------------------------------------- */
-  const state = { url: DOWNLOAD_URL.trim(), version: VERSION, size: FILE_SIZE, notes: RELEASE_NOTES_URL.trim() || (GITHUB_URL ? GITHUB_URL.replace(/\/$/, '') + '/releases/latest' : '') };
+  const state = { url: DOWNLOAD_URL.trim(), version: VERSION, size: FILE_SIZE, sha: INSTALLER_SHA256.trim().toLowerCase(), notes: RELEASE_NOTES_URL.trim() || (GITHUB_URL ? GITHUB_URL.replace(/\/$/, '') + '/releases/latest' : '') };
   const contact = CONTACT_URL.trim() || (GITHUB_URL ? GITHUB_URL.replace(/\/$/, '') + '/issues' : '');
 
   function applyRelease() {
@@ -1354,6 +1369,8 @@ const AUTO_DETECT_LATEST = true;
     $$('[data-version]').forEach(el => { el.textContent = state.version; });
     $$('[data-version-badge]').forEach(el => { el.textContent = 'v' + state.version; });
     $$('[data-size]').forEach(el => { el.textContent = state.size; el.hidden = !state.size; });
+    $$('[data-sha]').forEach(el => { el.textContent = state.sha; });
+    $$('[data-sha-row]').forEach(el => { el.hidden = !/^[0-9a-f]{64}$/.test(state.sha || ''); });
     const links = { github: GITHUB_URL.trim(), notes: state.notes, contact };
     $$('[data-link]').forEach(a => {
       const url = links[a.dataset.link];
@@ -1371,6 +1388,11 @@ const AUTO_DETECT_LATEST = true;
       toast('Your download is starting', 'If SmartScreen appears, choose More info, then Run anyway.');
       return;
     }
+    if (e.target.closest('[data-copy-sha]')) {
+      const done = () => toast('Checksum copied', 'Compare it with Get-FileHash on your download.');
+      try { navigator.clipboard.writeText(state.sha).then(done, () => {}); } catch (_) {}
+      return;
+    }
     const link = e.target.closest('[data-link][data-empty]');
     if (link) { e.preventDefault(); toast('Coming soon', 'This link will be available shortly.'); }
   });
@@ -1378,7 +1400,7 @@ const AUTO_DETECT_LATEST = true;
   if (AUTO_DETECT_LATEST && GITHUB_URL) {
     const m = GITHUB_URL.match(/github\.com\/([^/]+)\/([^/#?]+)/);
     if (m) {
-      const key = 'aera-release-' + m[1] + '/' + m[2];
+      const key = 'aera-release-v2-' + m[1] + '/' + m[2];
       const use = r => {
         if (!r || !r.url) return;
         Object.assign(state, r);
@@ -1400,6 +1422,7 @@ const AUTO_DETECT_LATEST = true;
               url: exe.browser_download_url,
               version: String(rel.tag_name || rel.name || VERSION).replace(/^v/i, ''),
               size: Math.round(exe.size / 1048576) + ' MB',
+              sha: /^sha256:[0-9a-f]{64}$/i.test(exe.digest || '') ? exe.digest.slice(7).toLowerCase() : (String(rel.tag_name || '').replace(/^v/i, '') === VERSION ? state.sha : ''),
               notes: RELEASE_NOTES_URL.trim() || rel.html_url || state.notes
             };
             try { sessionStorage.setItem(key, JSON.stringify(r)); } catch (_) {}

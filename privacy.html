@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy · AERA Browser</title>
+<meta name="description" content="AERA has no telemetry, no analytics and no accounts. Exactly what the browser connects to and what it keeps on your computer.">
+<meta name="theme-color" content="#060608">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://burz10a.github.io/aera-releases/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AERA Browser">
+<meta property="og:title" content="Privacy · AERA Browser">
+<meta property="og:description" content="AERA has no telemetry, no analytics and no accounts. Exactly what the browser connects to and what it keeps on your computer.">
+<meta property="og:url" content="https://burz10a.github.io/aera-releases/privacy.html">
+<meta property="og:image" content="https://burz10a.github.io/aera-releases/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://burz10a.github.io/aera-releases/og.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3CradialGradient id='g' cx='0.85' cy='0.05' r='0.9'%3E%3Cstop offset='0' stop-color='%23434a63'/%3E%3Cstop offset='1' stop-color='%23111216'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect x='0.5' y='0.5' width='23' height='23' rx='5.4' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23f2f3f6' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M4.5 17.5a8.5 8.5 0 0 1 15 0'/%3E%3Cpath d='M7.5 19.6h9' opacity='.55'/%3E%3C/g%3E%3Ccircle cx='12' cy='10.4' r='1.5' fill='%23a9c1ff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+:root{--bg:#060608;--ink-1:rgb(242 243 246/.95);--ink-2:rgb(230 232 238/.66);--ink-3:rgb(226 229 236/.44);--ink-4:rgb(226 229 236/.24);--line:rgb(255 255 255/.07);--line-2:rgb(255 255 255/.12);--accent:#a9c1ff;--accent-ink:color-mix(in oklab,var(--accent) 86%,white);
+--font-display:"Segoe UI Variable Display","SF Pro Display","Inter Display",-apple-system,"Inter",system-ui,sans-serif;--font-text:"Segoe UI Variable Text","SF Pro Text","Inter",-apple-system,system-ui,sans-serif;--font-mono:"Cascadia Mono","SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);--gutter:clamp(20px,4vw,40px);color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink-1);font:400 16px/1.7 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;background:radial-gradient(60% 100% at 85% -20%,rgb(111 141 224/.22),transparent 70%),radial-gradient(40% 80% at 0% -10%,rgb(138 144 156/.10),transparent 70%)}
+a{color:var(--accent-ink);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+::selection{background:color-mix(in oklab,var(--accent) 40%,transparent)}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - var(--gutter)*2,1180px);margin-inline:auto}
+.nav{position:sticky;top:0;z-index:20;height:64px;background:rgb(8 8 11/.7);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;gap:20px}
+.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink-1);font:600 15px/1 var(--font-display)}
+.brand:hover{text-decoration:none}
+.brand svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-linecap:round}
+.brand b{font-weight:650;letter-spacing:.18em}.brand span{color:var(--ink-3);font-weight:450}
+.mark-arc{stroke-width:1.6}.mark-line{stroke-width:1.6;opacity:.55}.mark-dot{fill:var(--accent);stroke:none}
+.nav-links{margin-left:auto;display:flex;gap:2px}
+.nav-links a{padding:8px 13px;border-radius:999px;font-size:14px;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink-1);background:rgb(255 255 255/.06);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border-radius:999px;font:600 13.5px/1 var(--font-text);color:#0a0b0e;background:linear-gradient(180deg,#fff,#e4e7ee);box-shadow:0 1px 0 rgb(255 255 255/.9) inset,0 10px 30px -10px rgb(169 193 255/.55);white-space:nowrap;transition:transform .5s var(--ease-out)}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn svg{width:13px;height:13px}
+.page{width:min(100% - var(--gutter)*2,760px);margin:0 auto;padding:clamp(56px,9vw,112px) 0 clamp(72px,9vw,120px)}
+.kicker{margin:0 0 16px;font:600 12px/1 var(--font-text);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
+h1{margin:0;font:650 clamp(40px,6.4vw,68px)/1.02 var(--font-display);letter-spacing:-.04em;text-wrap:balance;background:linear-gradient(180deg,#fff 30%,rgb(255 255 255/.62));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{margin:20px 0 0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+.meta{margin:18px 0 0;font-size:13.5px;color:var(--ink-3)}
+.toc{margin:40px 0 0;padding:20px 24px;border-radius:18px;background:rgb(255 255 255/.025);box-shadow:inset 0 0 0 1px var(--line)}
+.toc b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:8px}
+.toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;font-size:15px}
+.toc li{margin:3px 0;break-inside:avoid}.toc a{color:var(--ink-2)}
+.prose h2{margin:64px 0 0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);letter-spacing:-.025em;color:var(--ink-1)}
+.prose h3{margin:32px 0 0;font:600 18px/1.35 var(--font-display);letter-spacing:-.01em}
+.prose p,.prose ul,.prose ol{margin:14px 0 0;color:var(--ink-2)}
+.prose ul,.prose ol{padding-left:22px}.prose li{margin:6px 0}
+.prose strong{color:var(--ink-1);font-weight:600}
+code,kbd{font:500 .86em/1 var(--font-mono);padding:3px 6px;border-radius:6px;background:rgb(255 255 255/.07);color:var(--ink-1);white-space:nowrap}
+pre{margin:14px 0 0;padding:16px 18px;border-radius:14px;background:#0d0e11;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;font:500 13.5px/1.6 var(--font-mono);color:var(--ink-1)}
+pre code{padding:0;background:none;white-space:pre}
+.table{margin:18px 0 0;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.table table{width:100%;border-collapse:collapse;font-size:14.5px}
+.table th,.table td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.table tr:last-child td{border-bottom:0}
+.table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:rgb(255 255 255/.02)}
+.table td{color:var(--ink-2)}.table td:first-child{color:var(--ink-1);font-weight:500;width:34%}
+.callout{margin:24px 0 0;padding:18px 20px;border-radius:16px;background:rgb(169 193 255/.06);box-shadow:inset 0 0 0 1px rgb(169 193 255/.16);color:var(--ink-2);font-size:15px}
+.callout strong{color:var(--ink-1)}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px;font:600 18px/1.35 var(--font-display);letter-spacing:-.01em;color:var(--ink-1)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform .45s var(--ease-out)}
+details[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
+details .ans{padding:0 2px 24px;color:var(--ink-2)}
+details .ans>*:first-child{margin-top:0}
+.foot{padding:44px 0 52px;border-top:1px solid var(--line)}
+.foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot p{margin:12px 0 0;font-size:14px;color:var(--ink-3)}
+.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
+.foot-links a{color:var(--ink-2)}.foot-links a:hover{color:var(--ink-1)}
+.foot-legal{width:100%;margin-top:4px;font-size:12.5px;color:var(--ink-4)}
+@media (max-width:720px){.nav-links a:not(.keep){display:none}.toc ol{columns:1}.table td:first-child{width:40%}}
+@media (max-width:420px){.brand span{display:none}.nav-links{display:none}.nav .btn{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="AERA Browser home"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mark-arc" d="M4.5 17.5a8.5 8.5 0 0 1 15 0"/><path class="mark-line" d="M7.5 17.5h9"/><circle class="mark-dot" cx="12" cy="10.4" r="1.25"/></svg><b>AERA</b><span>Browser</span></a>
+    <nav class="nav-links" aria-label="Main"><a href="index.html#features">Features</a><a href="changelog.html">Changelog</a><a href="faq.html">FAQ</a></nav>
+    <a class="btn" href="index.html#download"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>Download</a>
+  </div>
+</header>
+<main class="page">
+<p class="kicker">Privacy</p>
+<h1>Your browsing stays yours.</h1>
+<p class="lede">AERA has no accounts, no analytics and no tracking. This page lists everything the app connects to on its own, and what it keeps on your computer.</p>
+<p class="meta">Effective 29 November 2026 · Applies to AERA 1.0.5 and later</p>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#short">The short version</a></li><li><a href="#connections">What AERA connects to</a></li><li><a href="#local">What stays on your computer</a></li><li><a href="#passwords">Passwords</a></li><li><a href="#private">Private tabs</a></li><li><a href="#controls">Your controls</a></li><li><a href="#uninstall">Removing your data</a></li><li><a href="#website">This website</a></li><li><a href="#changes">Changes and contact</a></li></ol></nav>
+<div class="prose">
+<h2 id="short">The short version</h2>
+<div class="callout"><strong>AERA does not collect data about you.</strong> There is no telemetry, no usage analytics and no crash reporting in the app, and no account to sign in to. Your history, bookmarks, passwords and settings are stored only on your computer. The developer of AERA never receives them.</div>
+<p>Like any browser, AERA connects to the websites you visit and the search engine you choose. Apart from that, it makes a short list of connections on its own, listed below with what each one sends.</p>
+
+<h2 id="connections">What AERA connects to</h2>
+<div class="table"><table>
+<thead><tr><th>Service</th><th>When and what is sent</th></tr></thead>
+<tbody>
+<tr><td>GitHub<br><small>updates</small></td><td>15 seconds after launch and then every 4 hours, AERA checks <a href="https://github.com/burz10a/aera-releases/releases">its release page</a> for a new version and downloads it in the background. It sends an ordinary web request (your IP address and a browser user agent). There are no identifiers or usage data in it.</td></tr>
+<tr><td>Ghostery filter lists<br><small>ad and tracker blocking</small></td><td>When blocking is on (the default), AERA downloads public filter lists such as EasyList and EasyPrivacy from GitHub, and refreshes them about once a week. Nothing about you is sent. Blocking itself happens on your computer.</td></tr>
+<tr><td>Open-Meteo<br><small>weather widget</small></td><td>Only if you type a city into the weather widget. AERA sends that city name, then the coordinates of that city, to <a href="https://open-meteo.com/">Open-Meteo</a>. Your device location is never used.</td></tr>
+<tr><td>Website icons</td><td>To tint the interface with a site's colour, AERA may load that site's own icon again from the site. No other server is involved.</td></tr>
+<tr><td>AI side panel<br><small>off by default</small></td><td>If you open it, AERA shows the website of the assistant you pick (Claude, ChatGPT, Gemini or Perplexity), and that service's own privacy policy applies. AERA makes no calls to these services itself.</td></tr>
+<tr><td>Send to AI</td><td>When you pick an element and send it, AERA puts its context (page address and title, a trimmed piece of HTML, key styles, visible text and recent console errors) into the assistant's message box. Nothing is submitted until you press send. The text sits in the assistant's page from that moment, so treat it like anything you paste there. Values you typed into password fields are never included.</td></tr>
+<tr><td>Your search engine</td><td>What you search for goes to the engine you choose: Google (default), DuckDuckGo, Bing, Brave Search, Startpage or Ecosia. Suggestions while you type come only from your own history and bookmarks. Nothing is sent to an engine until you press Enter.</td></tr>
+</tbody></table></div>
+<p>AERA loads no fonts, scripts or images from third-party servers for its own interface.</p>
+
+<h2 id="local">What stays on your computer</h2>
+<p>Everything AERA keeps is stored in <code>%APPDATA%\aera-browser</code> on your PC:</p>
+<ul>
+<li><strong>Settings</strong>, including the weather city if you set one.</li>
+<li><strong>History, bookmarks and downloads list.</strong></li>
+<li><strong>Your open tabs</strong>, so they come back after a restart or a crash, and <strong>archived tabs</strong> (kept for 30 days).</li>
+<li><strong>Saved passwords</strong> (see below).</li>
+<li><strong>Your month in AERA:</strong> local counts of tabs opened, ads blocked and time spent per site, kept for up to 24 months to build the monthly recap. These numbers never leave your computer.</li>
+<li><strong>Site preferences:</strong> sites where you turned the shield off, and notification permissions.</li>
+<li><strong>Website data</strong> such as cookies and cache, as in any browser. AERA has its own profile and never reads or shares Chrome's cookies.</li>
+</ul>
+<p>If you import from Chrome, AERA reads Chrome's bookmarks and history files on your computer only. It never imports Chrome's passwords.</p>
+
+<h2 id="passwords">Passwords</h2>
+<p>Each saved password is encrypted separately with Windows data protection (DPAPI). Only your Windows account on that computer can decrypt it. The website and username are stored next to it without encryption so AERA can offer the right login. If Windows encryption isn't available, AERA doesn't save the password at all. A site only receives a password after you choose it from AERA's menu under the login field, and only on the same site it was saved for.</p>
+
+<h2 id="private">Private tabs</h2>
+<p>Private tabs use separate storage kept in memory. When you close the last private tab, their cookies, cache, site data, logins and permission decisions are erased. Private tabs are never written to your history, never restored after a restart, never counted in Your month in AERA, get no tab previews, and don't appear in the media controls.</p>
+
+<h2 id="controls">Your controls</h2>
+<ul>
+<li><strong>History:</strong> Library › History › Clear, for the last hour, day, week or everything.</li>
+<li><strong>Archive:</strong> Library › Archive › Clear all.</li>
+<li><strong>Passwords:</strong> delete any saved login in Library › Passwords.</li>
+<li><strong>Ad blocking:</strong> click the shield to see what was blocked on a site, or turn it off for that site.</li>
+<li><strong>Weather and AI panel</strong> are off until you set them up.</li>
+</ul>
+<p>AERA doesn't have a button yet to clear cookies or the monthly statistics. To remove them, close AERA and delete the folder described below.</p>
+
+<h2 id="uninstall">Removing your data</h2>
+<p>Uninstalling AERA removes the app but keeps your data folder, so a reinstall picks up where you left off. To remove everything, uninstall AERA, then delete <code>%APPDATA%\aera-browser</code> (paste that into the File Explorer address bar).</p>
+<p>Because the developer of AERA never receives your data, there is nothing stored elsewhere to request, correct or delete.</p>
+
+<h2 id="website">This website</h2>
+<p>This site uses no cookies, analytics or tracking. It is hosted on GitHub Pages. To show the newest version, release notes and checksum, your browser asks GitHub's public API for the latest release. GitHub handles those requests under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>, and may log your IP address like any web server.</p>
+
+<h2 id="changes">Changes and contact</h2>
+<p>If AERA starts connecting to anything new, this page will be updated before or with that release, and the date at the top will change. For questions, open an issue on <a href="https://github.com/burz10a/aera-releases/issues">GitHub</a>.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mark-arc" d="M4.5 17.5a8.5 8.5 0 0 1 15 0"/><path class="mark-line" d="M7.5 17.5h9"/><circle class="mark-dot" cx="12" cy="10.4" r="1.25"/></svg><b>AERA</b><span>Browser</span></a>
+      <p>Designed for a better web.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="index.html#download">Download</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="faq.html">FAQ</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="https://github.com/burz10a/aera-releases/issues">Contact</a>
+      <a href="https://github.com/burz10a/aera-releases">GitHub</a>
+    </nav>
+    <p class="foot-legal">© 2026 AERA. Windows is a trademark of the Microsoft group of companies.</p>
+  </div>
+</footer>
+
+</body>
+</html>
