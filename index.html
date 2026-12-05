@@ -37,6 +37,7 @@
 
 <link rel="preload" as="image" href="assets/shots/newtab.webp" imagesrcset="assets/shots/newtab-800.webp 800w, assets/shots/newtab.webp 1440w" imagesizes="(max-width: 1240px) 100vw, 1200px">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/film.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 @property --g-a    { syntax: '<color>';  inherits: true; initial-value: #e39a4a; }
@@ -50,17 +51,94 @@
 @keyframes intro { to { opacity: 1; transform: none; } }
 
 /* Hero */
-.hero { padding: clamp(56px, 9vw, 120px) 0 clamp(80px, 10vw, 140px); }
+.hero { padding: clamp(36px, 4.4vw, 60px) 0 clamp(80px, 10vw, 140px); }
 .hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
 .hero .h1 { max-width: 12ch; }
 .hero .lede { margin-inline: auto; max-width: 600px; text-align: center; }
-.release-pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; margin-bottom: 28px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s, color 0.2s; }
+.release-pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; margin-bottom: 24px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow 0.2s, color 0.2s; }
 .release-pill:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
 .release-pill b { font-weight: 600; color: var(--ink); }
 .release-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: #3fb56e; box-shadow: 0 0 0 3px rgb(63 181 110 / 0.15); }
 .release-pill .arr { width: 14px; height: 14px; }
-.hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .hero-meta { margin: 18px 0 0; font-size: 13.5px; color: var(--ink-3); }
+
+/* Hero visual: the AERA window, drawn in HTML/CSS. Sizes inside use --u (1/1000 of the window width). */
+.hero { position: relative; overflow: clip; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 900px; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 50% at 50% 0%, rgb(255 255 255 / 0.9), transparent 70%); }
+.hero-visual { position: relative; margin-top: clamp(36px, 4vw, 52px); max-width: 1120px; perspective: 1800px; }
+/* the window leans back slightly and straightens as you scroll (set by --tilt from JS) */
+.hw { transform-origin: 50% 0; transform: rotateX(calc(var(--tilt, 0) * 9deg)) scale(calc(1 - var(--tilt, 0) * 0.03)); will-change: transform; }
+.hv-glow { position: absolute; left: 50%; top: 8%; width: 110%; height: 90%; transform: translateX(-50%); z-index: -1; pointer-events: none; filter: blur(10px);
+  background:
+    radial-gradient(38% 46% at 30% 50%, rgb(139 156 255 / 0.30), transparent 70%),
+    radial-gradient(34% 42% at 72% 46%, rgb(243 178 120 / 0.26), transparent 70%),
+    radial-gradient(50% 50% at 50% 100%, rgb(12 12 14 / 0.08), transparent 70%); }
+.hw { --u: calc(100cqw / 1000); container-type: inline-size; margin: 0; position: relative; }
+.hw-frame { transform: translateZ(0); }
+.hw-frame { position: relative; aspect-ratio: 16 / 9.4; border-radius: calc(var(--u) * 14); overflow: hidden; color: #e8eaf2;
+  background:
+    radial-gradient(70% 90% at 12% 0%, rgb(120 132 210 / 0.38), transparent 60%),
+    radial-gradient(60% 80% at 100% 100%, rgb(214 140 90 / 0.20), transparent 60%),
+    linear-gradient(180deg, #1b1d27, #101117);
+  box-shadow: 0 0 0 1px rgb(12 12 14 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.14), 0 2px 4px rgb(12 12 14 / 0.06), 0 30px 60px -20px rgb(20 22 40 / 0.45), 0 80px 140px -50px rgb(20 22 40 / 0.45); }
+/* restrained glass highlight across the top edge */
+.hw-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(170deg, rgb(255 255 255 / 0.10), transparent 22%); }
+.hw svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hw-bar { position: relative; display: flex; align-items: center; height: calc(var(--u) * 44); padding: 0 calc(var(--u) * 14); gap: calc(var(--u) * 14); }
+.hw-mark { display: grid; place-items: center; width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.hw-mark svg { width: 100%; height: 100%; }
+.hw-mark .mark-dot { fill: var(--brand-dot); stroke: none; }
+.hw-navs { display: flex; gap: calc(var(--u) * 10); color: rgb(232 234 242 / 0.5); }
+.hw-navs svg, .hw-ctrls svg { width: calc(var(--u) * 15); height: calc(var(--u) * 15); }
+.hw-pill { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: calc(var(--u) * 6);
+  height: calc(var(--u) * 26); padding: 0 calc(var(--u) * 12); border-radius: 999px; font-size: calc(var(--u) * 11.5); white-space: nowrap;
+  background: rgb(255 255 255 / 0.07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); color: rgb(232 234 242 / 0.85); }
+.hw-lock { width: calc(var(--u) * 12); height: calc(var(--u) * 12); color: rgb(232 234 242 / 0.55); }
+.hw-path { display: inline-block; max-width: 0; overflow: hidden; color: rgb(232 234 242 / 0.5); transition: max-width 0.6s var(--ease); vertical-align: bottom; }
+.hw-pill:hover .hw-path, .hw.is-peek .hw-path { max-width: calc(var(--u) * 200); }
+.hw-ctrls { margin-left: auto; display: flex; gap: calc(var(--u) * 20); color: rgb(232 234 242 / 0.55); }
+.hw-ctrls svg { width: calc(var(--u) * 11); height: calc(var(--u) * 11); }
+.hw-body { position: absolute; inset: calc(var(--u) * 44) calc(var(--u) * 8) calc(var(--u) * 8) 0; }
+/* the rail: closed by default, slides out on hover (as in AERA) */
+.hw-rail { position: absolute; z-index: 2; left: 0; top: 0; bottom: 0; width: calc(var(--u) * 46); padding: calc(var(--u) * 6) calc(var(--u) * 8); display: flex; flex-direction: column; gap: calc(var(--u) * 6); overflow: hidden;
+  border-radius: 0 calc(var(--u) * 10) calc(var(--u) * 10) 0; transition: width 0.55s var(--ease), background-color 0.4s, box-shadow 0.4s; }
+.hw-rail:hover, .hw.is-peek .hw-rail { width: calc(var(--u) * 236); background: rgb(22 24 33 / 0.92); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07), 18px 0 40px -18px rgb(0 0 0 / 0.6); backdrop-filter: blur(16px); }
+.hw-tab, .hw-new { display: flex; align-items: center; gap: calc(var(--u) * 10); height: calc(var(--u) * 30); padding: 0 calc(var(--u) * 1); border-radius: calc(var(--u) * 8); white-space: nowrap; font-size: calc(var(--u) * 11.5); color: rgb(232 234 242 / 0.8); position: relative; }
+.hw-tab i { flex: none; display: grid; place-items: center; width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: calc(var(--u) * 7); background: var(--c); color: var(--t); font: 600 calc(var(--u) * 12)/1 var(--font-text); font-style: normal; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.hw-tab.is-on::before { content: ""; position: absolute; left: calc(var(--u) * -8); top: 22%; bottom: 22%; width: calc(var(--u) * 2.5); border-radius: 2px; background: #e8eaf2; }
+.hw-tab.is-sleep i { opacity: 0.45; }
+.hw-tab b, .hw-new b { font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+.hw-tab em { margin-left: auto; padding-right: calc(var(--u) * 8); font: 500 calc(var(--u) * 10)/1 var(--font-mono); font-style: normal; color: rgb(232 234 242 / 0.4); opacity: 0; transition: opacity 0.3s; }
+.hw-rail:hover b, .hw-rail:hover em, .hw.is-peek .hw-rail b, .hw.is-peek .hw-rail em { opacity: 1; transition-delay: 0.15s; }
+.hw-new { color: rgb(232 234 242 / 0.5); }
+.hw-new svg { flex: none; width: calc(var(--u) * 28); height: calc(var(--u) * 14); }
+.hw-rail-foot { margin-top: auto; display: flex; flex-direction: column; gap: calc(var(--u) * 14); padding: 0 0 calc(var(--u) * 6) calc(var(--u) * 7); color: rgb(232 234 242 / 0.45); }
+.hw-rail-foot svg { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+/* the web page gets the whole window */
+.hw-page { position: absolute; inset: 0 0 0 calc(var(--u) * 46); border-radius: calc(var(--u) * 9); overflow: hidden; background: #fbfaf7; color: #1d1c1a;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3); padding: calc(var(--u) * 18) calc(var(--u) * 44) 0; }
+.pg-top { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 24); font-size: calc(var(--u) * 11); color: #6b675f; }
+.pg-logo { font: 600 calc(var(--u) * 14)/1 Georgia, "Times New Roman", serif; color: #1d1c1a; letter-spacing: -0.01em; }
+.pg-links { display: flex; gap: calc(var(--u) * 18); }
+.pg-hero { margin-top: calc(var(--u) * 14); height: calc(var(--u) * 168); border-radius: calc(var(--u) * 8); background: url(assets/wall/sunset.webp) center 62% / cover, #c98a4e; }
+.pg-cols { display: grid; grid-template-columns: 1fr calc(var(--u) * 190); gap: calc(var(--u) * 40); margin-top: calc(var(--u) * 22); }
+.pg-kicker { margin: 0; font-size: calc(var(--u) * 10.5); letter-spacing: 0.04em; text-transform: uppercase; color: #9a6b3c; }
+.pg-title { margin: calc(var(--u) * 8) 0 0; font: 600 calc(var(--u) * 27)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -0.015em; max-width: 16em; }
+.pg-lines { margin: calc(var(--u) * 16) 0 0; display: grid; gap: calc(var(--u) * 9); }
+.pg-lines span, .pg-side span { display: block; height: calc(var(--u) * 7); border-radius: 4px; background: #e7e3da; }
+.pg-lines .short { width: 62%; }
+.pg-side { display: grid; gap: calc(var(--u) * 10); align-content: start; padding-top: calc(var(--u) * 4); }
+.pg-side span { height: calc(var(--u) * 46); border-radius: calc(var(--u) * 6); background: #efebe3; }
+
+/* short laptop screens: keep the window in the first screen */
+@media (min-width: 901px) and (max-height: 800px) {
+  .hero .h1 { font-size: clamp(52px, 9.6vh, 84px); }
+  .hero .lede { margin-top: 18px; }
+  .hero-actions { margin-top: 24px; }
+}
 
 /* Tour */
 .tour { margin-top: clamp(56px, 7vw, 88px); }
@@ -278,6 +356,18 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 }
 @media (max-width: 640px) {
   .hero { padding-top: 40px; }
+  .hero-visual { margin-top: 36px; }
+  /* phones: a taller, simpler window: no window controls or nav buttons, no sidebar on the page */
+  .hw { --u: calc(100cqw / 520); }
+  .hw-frame { aspect-ratio: 4 / 3.35; }
+  .hw-navs, .hw-ctrls { display: none; }
+  .hw-pill .hw-path { display: none; }
+  .hw-page { padding: calc(var(--u) * 16) calc(var(--u) * 22) 0; }
+  .pg-links { display: none; }
+  .pg-hero { height: calc(var(--u) * 120); }
+  .pg-cols { grid-template-columns: 1fr; }
+  .pg-side { display: none; }
+  .pg-title { font-size: calc(var(--u) * 24); }
   .hero .h1 { font-size: clamp(44px, 13vw, 64px); }
   .hero-actions { width: 100%; flex-direction: column; }
   .hero-actions .btn { width: 100%; }
@@ -303,6 +393,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
   .dl-actions, .dl-actions .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hw-rail, .hw-path, .hw-rail b, .hw-rail em { transition: none !important; }
   .js .intro { opacity: 1; transform: none; animation: none; }
 }
 </style>
@@ -388,9 +479,46 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
     <p class="lede intro" style="--d:180">AERA is a calm browser for Windows. Tabs live on the side, the address bar steps back, and the page you came for gets the whole window.</p>
     <div class="hero-actions intro" style="--d:260">
       <a class="btn btn-primary btn-lg" href="#download" data-download><svg class="win-logo" aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
-      <a class="btn btn-secondary btn-lg" href="#tour">Take the tour<svg class="ico arr" aria-hidden="true"><use href="#i-right"/></svg></a>
+      <a class="btn btn-secondary btn-lg" href="#tour" data-film aria-haspopup="dialog">Take the tour<svg class="ico arr" aria-hidden="true"><use href="#i-right"/></svg></a>
     </div>
     <p class="hero-meta intro" style="--d:320">Free · Windows 10 and 11, 64-bit · No account needed</p>
+  </div>
+
+  <!-- Hero visual: a live, lightweight drawing of the AERA window (HTML/CSS, no screenshot) -->
+  <div class="wrap hero-visual intro" style="--d:380">
+    <div class="hv-glow" aria-hidden="true"></div>
+    <figure class="hw" id="hero-window" role="img" aria-label="Illustration of the AERA window: tabs in a slim rail on the left, a small address pill at the top and a web page filling the rest of the window.">
+      <div class="hw-frame" aria-hidden="true">
+        <div class="hw-bar">
+          <span class="hw-mark"><svg viewBox="0 0 24 24"><use href="#mark"/></svg></span>
+          <span class="hw-navs"><svg><use href="#i-back"/></svg><svg><use href="#i-fwd"/></svg><svg><use href="#i-reload"/></svg></span>
+          <span class="hw-pill"><svg class="hw-lock"><use href="#i-lock"/></svg><span class="hw-host">example.org</span><span class="hw-path">/journal/slower-mornings</span></span>
+          <span class="hw-ctrls"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-close"/></svg></span>
+        </div>
+        <div class="hw-body">
+          <div class="hw-rail">
+            <span class="hw-tab is-on"><i style="--c:#e7e2d6;--t:#5a4a2a">J</i><b>Slower mornings · Journal</b></span>
+            <span class="hw-tab"><i style="--c:#2b3a66;--t:#cfe0ff">W</i><b>Glass · Encyclopedia</b></span>
+            <span class="hw-tab"><i style="--c:#5b2d4a;--t:#ffd3ea">M</i><b>Glass Horizon · Music</b></span>
+            <span class="hw-tab is-sleep"><i style="--c:#23402f;--t:#c6f1d7">T</i><b>Trip notes</b><em>zzz</em></span>
+            <span class="hw-new"><svg><use href="#i-plus"/></svg><b>New tab</b></span>
+            <span class="hw-rail-foot"><svg><use href="#i-lib"/></svg><svg><use href="#i-tune"/></svg></span>
+          </div>
+          <div class="hw-page">
+            <div class="pg-top"><span class="pg-logo">The Journal</span><span class="pg-links"><span>Essays</span><span>Notes</span><span>About</span></span></div>
+            <div class="pg-hero"></div>
+            <div class="pg-cols">
+              <div class="pg-main">
+                <p class="pg-kicker">Essay · 6 min read</p>
+                <p class="pg-title">Slower mornings, and why they work</p>
+                <p class="pg-lines"><span></span><span></span><span></span><span class="short"></span></p>
+              </div>
+              <div class="pg-side"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </figure>
   </div>
 
   <!-- Interactive product tour: real screenshots -->
@@ -724,6 +852,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 <div class="toast" id="toast" role="status" aria-live="polite"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg></span><div id="toast-text"></div></div>
 
 <script src="assets/site.js"></script>
+<script src="assets/film.js" defer></script>
 <script>
 /* ==========================================================================
    SITE SETTINGS — change these and nothing else.
@@ -864,6 +993,20 @@ const AUTO_DETECT_LATEST = true;
   }
   tick();
   setInterval(tick, 15000);
+
+  /* ---- Hero window: open the tab rail once, the way AERA does on hover ------ */
+  const hw = $('#hero-window');
+  if (hw && !reduced) {
+    setTimeout(() => hw.classList.add('is-peek'), 1900);
+    setTimeout(() => hw.classList.remove('is-peek'), 4600);
+  }
+  if (hw && !reduced) {
+    let raf = 0;
+    const tilt = () => { raf = 0; const v = Math.max(0, 1 - scrollY / Math.max(320, innerHeight * 0.5)); hw.style.setProperty('--tilt', v.toFixed(3)); };
+    tilt();
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tilt); }, { passive: true });
+    addEventListener('resize', tilt);
+  }
 
   /* ---- Product tour (real screenshots) ----------------------------------- */
   const tour = $('#tour');
