@@ -1,12 +1,12 @@
 {
   "name": "AERA Browser",
   "short_name": "AERA",
-  "description": "A calm, fast browser for Windows.",
+  "description": "A calm browser for Windows.",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
-  "background_color": "#060608",
-  "theme_color": "#060608",
+  "background_color": "#f6f6f3",
+  "theme_color": "#f6f6f3",
   "icons": [
     {
       "src": "icon-192.png",

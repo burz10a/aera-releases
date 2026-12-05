@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Terms · AERA Browser</title>
 <meta name="description" content="Terms of use and licence for AERA Browser.">
-<meta name="theme-color" content="#060608">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f6f6f3">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://tryaera.app/terms.html">
 <meta property="og:type" content="website">
@@ -23,84 +23,80 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<style>
-:root{--bg:#060608;--ink-1:rgb(242 243 246/.95);--ink-2:rgb(230 232 238/.66);--ink-3:rgb(226 229 236/.44);--ink-4:rgb(226 229 236/.24);--line:rgb(255 255 255/.07);--line-2:rgb(255 255 255/.12);--accent:#a9c1ff;--accent-ink:color-mix(in oklab,var(--accent) 86%,white);
---font-display:"Segoe UI Variable Display","SF Pro Display","Inter Display",-apple-system,"Inter",system-ui,sans-serif;--font-text:"Segoe UI Variable Text","SF Pro Text","Inter",-apple-system,system-ui,sans-serif;--font-mono:"Cascadia Mono","SF Mono","JetBrains Mono",ui-monospace,Consolas,monospace;--ease-out:cubic-bezier(.16,1,.3,1);--gutter:clamp(20px,4vw,40px);color-scheme:dark}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink-1);font:400 16px/1.7 var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:520px;z-index:-1;pointer-events:none;background:radial-gradient(60% 100% at 85% -20%,rgb(111 141 224/.22),transparent 70%),radial-gradient(40% 80% at 0% -10%,rgb(138 144 156/.10),transparent 70%)}
-a{color:var(--accent-ink);text-decoration:none}
-a:hover{text-decoration:underline;text-underline-offset:3px}
-::selection{background:color-mix(in oklab,var(--accent) 40%,transparent)}
-:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{width:min(100% - var(--gutter)*2,1180px);margin-inline:auto}
-.nav{position:sticky;top:0;z-index:20;height:64px;background:rgb(8 8 11/.7);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 1px 0 var(--line)}
-.nav .wrap{height:100%;display:flex;align-items:center;gap:20px}
-.brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink-1);font:600 15px/1 var(--font-display)}
-.brand:hover{text-decoration:none}
-.brand svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-linecap:round}
-.brand b{font-weight:650;letter-spacing:.18em}.brand span{color:var(--ink-3);font-weight:450}
-.mark-arc{stroke-width:1.6}.mark-line{stroke-width:1.6;opacity:.55}.mark-dot{fill:var(--accent);stroke:none}
-.nav-links{margin-left:auto;display:flex;gap:2px}
-.nav-links a{padding:8px 13px;border-radius:999px;font-size:14px;color:var(--ink-2)}
-.nav-links a:hover,.nav-links a[aria-current]{color:var(--ink-1);background:rgb(255 255 255/.06);text-decoration:none}
-.btn{display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 16px;border-radius:999px;font:600 13.5px/1 var(--font-text);color:#0a0b0e;background:linear-gradient(180deg,#fff,#e4e7ee);box-shadow:0 1px 0 rgb(255 255 255/.9) inset,0 10px 30px -10px rgb(169 193 255/.55);white-space:nowrap;transition:transform .5s var(--ease-out)}
-.btn:hover{text-decoration:none;transform:translateY(-1px)}
-.btn svg{width:13px;height:13px}
-.page{width:min(100% - var(--gutter)*2,760px);margin:0 auto;padding:clamp(56px,9vw,112px) 0 clamp(72px,9vw,120px)}
-.kicker{margin:0 0 16px;font:600 12px/1 var(--font-text);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink)}
-h1{margin:0;font:650 clamp(40px,6.4vw,68px)/1.02 var(--font-display);letter-spacing:-.04em;text-wrap:balance;background:linear-gradient(180deg,#fff 30%,rgb(255 255 255/.62));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{margin:20px 0 0;font-size:clamp(17px,1.6vw,19px);line-height:1.55;color:var(--ink-2);text-wrap:pretty}
-.meta{margin:18px 0 0;font-size:13.5px;color:var(--ink-3)}
-.toc{margin:40px 0 0;padding:20px 24px;border-radius:18px;background:rgb(255 255 255/.025);box-shadow:inset 0 0 0 1px var(--line)}
-.toc b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:8px}
-.toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;font-size:15px}
-.toc li{margin:3px 0;break-inside:avoid}.toc a{color:var(--ink-2)}
-.prose h2{margin:64px 0 0;font:600 clamp(24px,2.6vw,30px)/1.2 var(--font-display);letter-spacing:-.025em;color:var(--ink-1)}
-.prose h3{margin:32px 0 0;font:600 18px/1.35 var(--font-display);letter-spacing:-.01em}
-.prose p,.prose ul,.prose ol{margin:14px 0 0;color:var(--ink-2)}
-.prose ul,.prose ol{padding-left:22px}.prose li{margin:6px 0}
-.prose strong{color:var(--ink-1);font-weight:600}
-code,kbd{font:500 .86em/1 var(--font-mono);padding:3px 6px;border-radius:6px;background:rgb(255 255 255/.07);color:var(--ink-1);white-space:nowrap}
-pre{margin:14px 0 0;padding:16px 18px;border-radius:14px;background:#0d0e11;box-shadow:inset 0 0 0 1px var(--line);overflow-x:auto;font:500 13.5px/1.6 var(--font-mono);color:var(--ink-1)}
-pre code{padding:0;background:none;white-space:pre}
-.table{margin:18px 0 0;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
-.table table{width:100%;border-collapse:collapse;font-size:14.5px}
-.table th,.table td{padding:13px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-.table tr:last-child td{border-bottom:0}
-.table th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;background:rgb(255 255 255/.02)}
-.table td{color:var(--ink-2)}.table td:first-child{color:var(--ink-1);font-weight:500;width:34%}
-.callout{margin:24px 0 0;padding:18px 20px;border-radius:16px;background:rgb(169 193 255/.06);box-shadow:inset 0 0 0 1px rgb(169 193 255/.16);color:var(--ink-2);font-size:15px}
-.callout strong{color:var(--ink-1)}
-details{border-bottom:1px solid var(--line)}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 2px;font:600 18px/1.35 var(--font-display);letter-spacing:-.01em;color:var(--ink-1)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.6px solid var(--ink-3);border-bottom:1.6px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform .45s var(--ease-out)}
-details[open] summary::after{transform:rotate(225deg) translate(-2px,-1px)}
-details .ans{padding:0 2px 24px;color:var(--ink-2)}
-details .ans>*:first-child{margin-top:0}
-.foot{padding:44px 0 52px;border-top:1px solid var(--line)}
-.foot .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap}
-.foot p{margin:12px 0 0;font-size:14px;color:var(--ink-3)}
-.foot-links{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
-.foot-links a{color:var(--ink-2)}.foot-links a:hover{color:var(--ink-1)}
-.foot-legal{width:100%;margin-top:4px;font-size:12.5px;color:var(--ink-4)}
-@media (max-width:720px){.nav-links a:not(.keep){display:none}.toc ol{columns:1}.table td:first-child{width:40%}}
-@media (max-width:420px){.brand span{display:none}.nav-links{display:none}.nav .btn{margin-left:auto}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<header class="nav">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-win" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 20 20"><path d="M10 3.5v10M5.5 9.5 10 14l4.5-4.5M4 16.5h12"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 20 20"><path d="M5.5 8 10 12.5 14.5 8"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M6.5 13.5l7-7M8 6.5h5.5V12"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 16 16"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="5" y="9" width="10" height="7.5" rx="2"/><path d="M7.5 9V7a2.5 2.5 0 0 1 5 0v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><path d="M10 2.8 4.5 5v4.6c0 3.4 2.3 6.1 5.5 7.6 3.2-1.5 5.5-4.2 5.5-7.6V5z"/><path d="m7.6 10 1.7 1.7 3.2-3.4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 20 20"><path d="M10 3.5c.5 3.2 2.3 5 5.5 5.5-3.2.5-5 2.3-5.5 5.5-.5-3.2-2.3-5-5.5-5.5 3.2-.5 5-2.3 5.5-5.5z"/><path d="M15.5 2.5v3M14 4h3"/></symbol>
+    <symbol id="i-back" viewBox="0 0 20 20"><path d="M12.5 4.5 7 10l5.5 5.5"/></symbol>
+    <symbol id="i-fwd" viewBox="0 0 20 20"><path d="M7.5 4.5 13 10l-5.5 5.5"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 20 20"><path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9"/><path d="M15.5 3.8v3.4h-3.4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+    <symbol id="i-lib" viewBox="0 0 20 20"><path d="M4.5 4v12M8 4v12M11.5 4.5l3.5 11"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 20 20"><path d="M4 6.5h7M14.5 6.5H16M4 13.5h2M9.5 13.5H16"/><circle cx="12.8" cy="6.5" r="1.7"/><circle cx="7.8" cy="13.5" r="1.7"/></symbol>
+    <symbol id="i-min" viewBox="0 0 12 12"><path d="M1 6h10"/></symbol>
+    <symbol id="i-max" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 12 12"><path d="m1.5 1.5 9 9M10.5 1.5l-9 9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 20 20"><path d="m10 3.5 7 3.8-7 3.8-7-3.8z"/><path d="m3 11 7 3.8 7-3.8"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3.2"/><path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M4.7 15.3l1.1-1.1M14.2 5.8l1.1-1.1"/></symbol>
+    <symbol id="i-type" viewBox="0 0 20 20"><path d="M4.5 5.5v-1h11v1M10 4.5v11M7.5 15.5h5"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 20 20"><path d="M2.5 12c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 20 20"><path d="M15.5 12.2A6 6 0 0 1 7.8 4.5a6 6 0 1 0 7.7 7.7z"/></symbol>
+    <symbol id="i-split" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M10 4v12"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 20 20"><path d="M6 15.5h8.2a3.3 3.3 0 0 0 .4-6.6A4.8 4.8 0 0 0 5.4 9.6 3 3 0 0 0 6 15.5z"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path class="mark-arc" d="M4.5 17.5a8.5 8.5 0 0 1 15 0"/><path class="mark-line" d="M7.5 17.5h9"/><circle class="mark-dot" cx="12" cy="10.4" r="1.25"/></symbol>
+  </defs>
+    <symbol id="i-right" viewBox="0 0 20 20"><path d="M4 10h12M11.5 5.5 16 10l-4.5 4.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="2.5"/><path d="M6.5 8.5h7M6.5 11.5h4"/></symbol>
+    <symbol id="i-rail" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M7 4v12"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 20 20"><path d="M6 3.5h5.5L15 7v9.5H6z"/><path d="M11 3.5V7.5h4M8.5 11h4M8.5 13.5h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8 8.2a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.6M10 13.8v.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 20 20"><rect x="6.5" y="6" width="7" height="10" rx="3.5"/><path d="M8 6a2 2 0 0 1 4 0M3.5 10h3M13.5 10h3M4.5 6.5l2 1.5M15.5 6.5l-2 1.5M4.5 15l2-1.5M15.5 15l-2-1.5"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 20 20"><path d="M7.5 3.5 6 16.5M14 3.5l-1.5 13M4 7.5h12.5M3.5 12.5H16"/></symbol>
+  </defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="AERA Browser home"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mark-arc" d="M4.5 17.5a8.5 8.5 0 0 1 15 0"/><path class="mark-line" d="M7.5 17.5h9"/><circle class="mark-dot" cx="12" cy="10.4" r="1.25"/></svg><b>AERA</b><span>Browser</span></a>
-    <nav class="nav-links" aria-label="Main"><a href="index.html#features">Features</a><a href="changelog.html">Changelog</a><a href="faq.html">FAQ</a></nav>
-    <a class="btn" href="index.html#download"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M0 0h7.5v7.5H0zM8.5 0H16v7.5H8.5zM0 8.5h7.5V16H0zM8.5 8.5H16V16H8.5z"/></svg>Download</a>
+    <a class="brand" href="./" aria-label="AERA Browser home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg></span>AERA</a>
+    <nav class="menu" aria-label="Main">
+      <div class="menu-item has-drop">
+        <button class="menu-link" type="button" aria-expanded="false" aria-haspopup="true">Product<svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="drop"><a href="./#tour"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-rail"/></svg></span><b>Tour</b><span>The new tab, Ctrl+K, settings and library.</span></a><a href="./#design"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-sun"/></svg></span><b>Make it yours</b><span>Wallpapers, gradients and clock styles.</span></a><a href="./#quiet"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><b>Quiet by default</b><span>Ads and trackers blocked, tabs that sleep.</span></a><a href="./#ai"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span><b>AI beside the page</b><span>Claude, ChatGPT, Gemini or Perplexity.</span></a><a href="./#details"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-layers"/></svg></span><b>Everything else</b><span>Split view, private tabs, shortcuts.</span></a></div>
+      </div>
+      <div class="menu-item has-drop">
+        <button class="menu-link" type="button" aria-expanded="false" aria-haspopup="true">Resources<svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="drop"><a href="changelog.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><b>Changelog</b><span>Every release, straight from GitHub.</span></a><a href="faq.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></span><b>FAQ</b><span>SmartScreen, updates, uninstalling.</span></a><a href="faq.html#verify"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg></span><b>Verify your download</b><span>Check the installer with SHA-256.</span></a><a href="https://github.com/burz10a/aera-releases/issues" target="_blank" rel="noopener"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-bug"/></svg></span><b>Report a bug</b><span>Open an issue on GitHub.</span></a><div class="drop-foot"><span>Latest release <b data-version-badge>v1.0.6</b></span><a href="changelog.html">What's new</a></div></div>
+      </div>
+      <div class="menu-item"><a class="menu-link" href="changelog.html">Changelog</a></div>
+      <div class="menu-item"><a class="menu-link" href="faq.html">FAQ</a></div>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-gh" href="https://github.com/burz10a/aera-releases" target="_blank" rel="noopener" aria-label="AERA on GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="./#download"><svg class="win-logo" aria-hidden="true"><use href="#i-win"/></svg>Download</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu"><span></span></button>
+    </div>
+  </div>
+  <div class="m-menu" id="m-menu">
+    <div class="m-group"><p>Product</p><a href="./#tour">Tour<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="./#design">Make it yours<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="./#quiet">Quiet by default<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="./#ai">AI beside the page<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="./#details">Everything else<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <div class="m-group"><p>Resources</p><a href="changelog.html">Changelog<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="faq.html">FAQ<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="faq.html#verify">Verify your download<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/burz10a/aera-releases/issues" target="_blank" rel="noopener">Report a bug<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="privacy.html">Privacy<svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    <a class="btn btn-primary btn-lg" href="./#download"><svg class="win-logo" aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
   </div>
 </header>
-<main class="page">
+<main class="page" id="main">
 <p class="kicker">Terms</p>
 <h1>Terms of use and licence.</h1>
 <p class="lede">The plain rules for using AERA. By installing or using AERA you agree to them.</p>
@@ -136,22 +132,41 @@ details .ans>*:first-child{margin-top:0}
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div>
-      <a class="brand" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="mark-arc" d="M4.5 17.5a8.5 8.5 0 0 1 15 0"/><path class="mark-line" d="M7.5 17.5h9"/><circle class="mark-dot" cx="12" cy="10.4" r="1.25"/></svg><b>AERA</b><span>Browser</span></a>
-      <p>Designed for a better web.</p>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="./" aria-label="AERA Browser home"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#mark"/></svg></span>AERA</a>
+        <p>A calm browser for Windows. The web, without the noise.</p>
+        <a class="btn btn-primary btn-sm" href="./#download"><svg class="win-logo" aria-hidden="true"><use href="#i-win"/></svg>Download for Windows</a>
+      </div>
+      <div class="foot-col"><h4>Product</h4><ul>
+        <li><a href="./#tour">Tour</a></li>
+        <li><a href="./#design">Make it yours</a></li>
+        <li><a href="./#quiet">Quiet by default</a></li>
+        <li><a href="./#ai">AI beside the page</a></li>
+        <li><a href="./#download">Download</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Resources</h4><ul>
+        <li><a href="changelog.html">Changelog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="faq.html#verify">Verify your download</a></li>
+        <li><a href="https://github.com/burz10a/aera-releases/releases" target="_blank" rel="noopener">All releases</a></li>
+        <li><a href="https://github.com/burz10a/aera-releases" target="_blank" rel="noopener">GitHub</a></li>
+      </ul></div>
+      <div class="foot-col"><h4>Company</h4><ul>
+        <li><a href="https://github.com/burz10a/aera-releases/issues" target="_blank" rel="noopener">Contact</a></li>
+        <li><a href="faq.html#security">Security</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul></div>
     </div>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="index.html#download">Download</a>
-      <a href="changelog.html">Changelog</a>
-      <a href="faq.html">FAQ</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="https://github.com/burz10a/aera-releases/issues">Contact</a>
-      <a href="https://github.com/burz10a/aera-releases">GitHub</a>
-    </nav>
-    <p class="foot-legal">© 2026 AERA. Windows is a trademark of the Microsoft group of companies.</p>
+    <div class="foot-word" aria-hidden="true">AERA</div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> AERA. Made by one person, for a quieter web.</span>
+      <span>Windows is a trademark of the Microsoft group of companies.</span>
+    </div>
   </div>
 </footer>
+<script src="assets/site.js"></script>
 
 </body>
 </html>
