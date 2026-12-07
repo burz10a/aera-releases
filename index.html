@@ -492,7 +492,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
       </div>
       <div class="menu-item has-drop">
         <button class="menu-link" type="button" aria-expanded="false" aria-haspopup="true">Resources<svg class="ico chev" aria-hidden="true"><use href="#i-chev"/></svg></button>
-        <div class="drop"><a href="changelog.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><b>Changelog</b><span>Every release, straight from GitHub.</span></a><a href="faq.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></span><b>FAQ</b><span>SmartScreen, updates, uninstalling.</span></a><a href="faq.html#verify"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg></span><b>Verify your download</b><span>Check the installer with SHA-256.</span></a><a href="https://github.com/burz10a/aera-releases/issues" target="_blank" rel="noopener"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-bug"/></svg></span><b>Report a bug</b><span>Open an issue on GitHub.</span></a><div class="drop-foot"><span>Latest release <b data-version-badge>v1.1.1</b></span><a href="changelog.html">What's new</a></div></div>
+        <div class="drop"><a href="changelog.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><b>Changelog</b><span>Every release, straight from GitHub.</span></a><a href="faq.html"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></span><b>FAQ</b><span>SmartScreen, updates, uninstalling.</span></a><a href="faq.html#verify"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-hash"/></svg></span><b>Verify your download</b><span>Check the installer with SHA-256.</span></a><a href="https://github.com/burz10a/aera-releases/issues" target="_blank" rel="noopener"><span class="di"><svg class="ico" aria-hidden="true"><use href="#i-bug"/></svg></span><b>Report a bug</b><span>Open an issue on GitHub.</span></a><div class="drop-foot"><span>Latest release <b data-version-badge>v1.2.0</b></span><a href="changelog.html">What's new</a></div></div>
       </div>
       <div class="menu-item"><a class="menu-link" href="changelog.html">Changelog</a></div>
       <div class="menu-item"><a class="menu-link" href="faq.html">FAQ</a></div>
@@ -902,7 +902,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 
 // Direct link to the Windows installer. Leave '' and the buttons show a
 // "coming soon" message instead of opening a broken link.
-const DOWNLOAD_URL = 'https://github.com/burz10a/aera-releases/releases/latest/download/AERA-Setup-1.1.1.exe';
+const DOWNLOAD_URL = 'https://github.com/burz10a/aera-releases/releases/latest/download/AERA-Setup-1.2.0.exe';
 
 // Repository with your releases (used for the GitHub link and auto-detect).
 const GITHUB_URL = 'https://github.com/burz10a/aera-releases';
@@ -914,11 +914,11 @@ const RELEASE_NOTES_URL = 'changelog.html';
 const CONTACT_URL = '';
 
 // Shown until auto-detect answers (or if it is turned off / fails).
-const VERSION = '1.1.1';
+const VERSION = '1.2.0';
 const FILE_SIZE = '120 MB';
 // SHA-256 of that installer (PowerShell: Get-FileHash .\AERA-Setup-x.y.z.exe).
 // Auto-detect replaces it with the checksum GitHub publishes for the newest release.
-const INSTALLER_SHA256 = '6167889cca999ee02546b8e0142306e615df407fe535fe95fac109cdc74282f2';
+const INSTALLER_SHA256 = '0fcbaf3899b2a509e66ed42ba66ccc21f8352372621235059067b8ae8bdfc05b';
 
 // true: ask GitHub for the newest release when the page loads and use its
 // installer, version and size, so the site never points at an old build.
