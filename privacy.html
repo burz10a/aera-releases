@@ -100,11 +100,11 @@
 <p class="kicker">Privacy</p>
 <h1>Your browsing stays yours.</h1>
 <p class="lede">AERA has no accounts, no analytics and no tracking. This page lists everything the app connects to on its own, and what it keeps on your computer.</p>
-<p class="meta">Effective 29 November 2026 · Applies to AERA 1.0.5 and later</p>
-<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#short">The short version</a></li><li><a href="#connections">What AERA connects to</a></li><li><a href="#local">What stays on your computer</a></li><li><a href="#passwords">Passwords</a></li><li><a href="#private">Private tabs</a></li><li><a href="#controls">Your controls</a></li><li><a href="#uninstall">Removing your data</a></li><li><a href="#website">This website</a></li><li><a href="#changes">Changes and contact</a></li></ol></nav>
+<p class="meta">Effective 14 December 2026 · Applies to AERA 1.3 and later</p>
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#short">The short version</a></li><li><a href="#connections">What AERA connects to</a></li><li><a href="#local">What stays on your computer</a></li><li><a href="#crash-reports">Crash reports</a></li><li><a href="#passwords">Passwords</a></li><li><a href="#private">Private tabs</a></li><li><a href="#controls">Your controls</a></li><li><a href="#uninstall">Removing your data</a></li><li><a href="#website">This website</a></li><li><a href="#changes">Changes and contact</a></li></ol></nav>
 <div class="prose">
 <h2 id="short">The short version</h2>
-<div class="callout"><strong>AERA does not collect data about you.</strong> There is no telemetry, no usage analytics and no crash reporting in the app, and no account to sign in to. Your history, bookmarks, passwords and settings are stored only on your computer. The developer of AERA never receives them.</div>
+<div class="callout"><strong>AERA does not collect data about you.</strong> There is no telemetry, no usage analytics and no account to sign in to. Your history, bookmarks, passwords and settings are stored only on your computer. The developer of AERA never receives them. The one exception is <a href="#crash-reports">crash reports</a>, which are off unless you turn them on.</div>
 <p>Like any browser, AERA connects to the websites you visit and the search engine you choose. Apart from that, it makes a short list of connections on its own, listed below with what each one sends.</p>
 
 <h2 id="connections">What AERA connects to</h2>
@@ -117,6 +117,7 @@
 <tr><td>Website icons</td><td>To tint the interface with a site's colour, AERA may load that site's own icon again from the site. No other server is involved.</td></tr>
 <tr><td>AI side panel<br><small>off by default</small></td><td>If you open it, AERA shows the website of the assistant you pick (Claude, ChatGPT, Gemini or Perplexity), and that service's own privacy policy applies. AERA makes no calls to these services itself.</td></tr>
 <tr><td>Send to AI</td><td>When you pick an element and send it, AERA puts its context (page address and title, a trimmed piece of HTML, key styles, visible text and recent console errors) into the assistant's message box. Nothing is submitted until you press send. The text sits in the assistant's page from that moment, so treat it like anything you paste there. Values you typed into password fields are never included.</td></tr>
+<tr><td>Sentry<br><small>crash reports, off by default</small></td><td>Only if you turn on crash reports. When something in AERA breaks, it sends a short report to <a href="https://sentry.io/">Sentry</a>, which the developer uses to fix the problem. What is in it is listed <a href="#crash-reports">below</a>.</td></tr>
 <tr><td>Your search engine</td><td>What you search for goes to the engine you choose: Google (default), DuckDuckGo, Bing, Brave Search, Startpage or Ecosia. Suggestions while you type come only from your own history and bookmarks. Nothing is sent to an engine until you press Enter.</td></tr>
 </tbody></table></div>
 <p>AERA loads no fonts, scripts or images from third-party servers for its own interface.</p>
@@ -134,6 +135,21 @@
 </ul>
 <p>If you import from Chrome, AERA reads Chrome's bookmarks and history files on your computer only. It never imports Chrome's passwords.</p>
 
+<h2 id="crash-reports">Crash reports</h2>
+<p>AERA asks once, in the introduction or in the “What’s new” card after updating to 1.3, whether it may send crash reports. They are off until you say yes, and you can turn them off any time in Settings › Browsing › Send crash reports. Turning them off also deletes reports still waiting to be sent.</p>
+<p>When something in AERA breaks, a report contains:</p>
+<ul>
+<li>the error message and where in AERA’s own code it happened (file names and line numbers of AERA, not of websites);</li>
+<li>which part of AERA it was (the window, the tab drawer, a notification, a tab’s process, the graphics process) and why Chromium says it stopped, for example “crashed” or “out of memory”;</li>
+<li>the AERA, Electron and Chromium versions, your Windows version, processor type and total memory;</li>
+<li>your approximate location (country and city), worked out by Sentry from your IP address (see below);</li>
+<li>a random install id, created on your computer, so several reports from the same installation can be told apart. It is not linked to your name, e-mail or any account;</li>
+<li>if AERA or a tab crashes, a crash dump (minidump) of the process that stopped. It is a snapshot of that process’s memory, so it can contain fragments of what the process was handling at that moment, including parts of pages that were open and text you typed, such as passwords. Sentry uses it only to work out where the crash happened and does not keep the dump itself; only the resulting stack trace is stored.</li>
+</ul>
+<p>Apart from what a crash dump may happen to contain, a report never contains the addresses or contents of the pages you visit, your history, bookmarks, passwords, cookies or the names of files on your computer. Before a report leaves your computer, AERA removes anything that looks like a web address, an e-mail address or a path in your user folder. Crash dumps can’t be cleaned this way.</p>
+<p>Like any web request, sending a report reveals your IP address to Sentry. Sentry uses it to work out an approximate location (country and city) that is kept with the report, and then discards the address itself: AERA’s project is set up so Sentry does not store IP addresses. Reports are kept for at most 90 days and then deleted. Sentry (Functional Software, Inc.) processes them on the developer’s behalf, in its EU data region.</p>
+<p>The legal basis is your consent (GDPR Art. 6(1)(a)). You can withdraw it at any time with the switch above. To have reports from your installation deleted, open an issue on GitHub with the install id, found in <code>%APPDATA%\aera-browser\aera-install-id</code>.</p>
+
 <h2 id="passwords">Passwords</h2>
 <p>Each saved password is encrypted separately with Windows data protection (DPAPI). Only your Windows account on that computer can decrypt it. The website and username are stored next to it without encryption so AERA can offer the right login. If Windows encryption isn't available, AERA doesn't save the password at all. A site only receives a password after you choose it from AERA's menu under the login field, and only on the same site it was saved for.</p>
 
@@ -147,12 +163,13 @@
 <li><strong>Passwords:</strong> delete any saved login in Library › Passwords.</li>
 <li><strong>Ad blocking:</strong> click the shield to see what was blocked on a site, or turn it off for that site.</li>
 <li><strong>Weather and AI panel</strong> are off until you set them up.</li>
+<li><strong>Crash reports:</strong> Settings › Browsing › Send crash reports.</li>
 </ul>
 <p>AERA doesn't have a button yet to clear cookies or the monthly statistics. To remove them, close AERA and delete the folder described below.</p>
 
 <h2 id="uninstall">Removing your data</h2>
 <p>Uninstalling AERA removes the app but keeps your data folder, so a reinstall picks up where you left off. To remove everything, uninstall AERA, then delete <code>%APPDATA%\aera-browser</code> (paste that into the File Explorer address bar).</p>
-<p>Because the developer of AERA never receives your data, there is nothing stored elsewhere to request, correct or delete.</p>
+<p>Apart from crash reports you chose to send, the developer of AERA never receives your data, so there is nothing else stored elsewhere to request, correct or delete.</p>
 
 <h2 id="website">This website</h2>
 <p>This site uses no cookies, analytics or tracking. It is hosted on GitHub Pages. To show the newest version, release notes and checksum, your browser asks GitHub's public API for the latest release. GitHub handles those requests under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>, and may log your IP address like any web server.</p>
